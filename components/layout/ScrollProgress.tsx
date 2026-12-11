@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { usePrefersReducedMotion } from "@/lib/reduced-motion";
 
 export function ScrollProgress() {
+  const pathname = usePathname();
   const [progress, setProgress] = useState(0);
   const reduced = usePrefersReducedMotion();
+  const isBooth = pathname === "/booth" || pathname?.startsWith("/booth/");
 
   useEffect(() => {
+    if (isBooth) return;
     const onScroll = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
@@ -16,7 +20,9 @@ export function ScrollProgress() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isBooth]);
+
+  if (isBooth) return null;
 
   return (
     <div

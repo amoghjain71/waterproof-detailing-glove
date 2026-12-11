@@ -402,6 +402,96 @@ html.has-custom-cursor * {
   cursor: none !important;
 }
 
+/* Booth fullscreen 10-second loop styles */
+.booth-display-xl {
+  font-family: var(--font-barlow-condensed);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 7.4vw, 8rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.booth-display-lg {
+  font-family: var(--font-barlow-condensed);
+  font-weight: 700;
+  font-size: clamp(3rem, 6.2vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.booth-sub-lg {
+  font-family: var(--font-barlow);
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2.2vw, 2.35rem);
+  line-height: 1.25;
+}
+
+.booth-stat {
+  font-family: var(--font-barlow);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.booth-spec-title {
+  font-family: var(--font-barlow-condensed);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.8vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.booth-spec-sub {
+  font-family: var(--font-barlow);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1.45vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.booth-signoff {
+  font-family: var(--font-barlow-condensed);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.1vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.booth-ripple-glow {
+  background-image: radial-gradient(circle at 50% 50% in oklch, color-mix(in oklch, var(--brand) 38%, transparent) 0%, color-mix(in oklch, var(--brand) 12%, transparent) 38%, transparent 72%);
+  animation: booth-ripple-pulse 2.6s var(--ease-wash) infinite;
+}
+
+.booth-cta-glow {
+  background-image: radial-gradient(circle at 50% 50% in oklch, color-mix(in oklch, var(--brand) 30%, transparent) 0%, color-mix(in oklch, var(--brand) 8%, transparent) 44%, transparent 74%);
+}
+
+.booth-media-vignette {
+  background-image: radial-gradient(ellipse at 50% 50% in oklch, transparent 38%, var(--band) 96%);
+}
+
+.booth-media-edge-left {
+  background-image: linear-gradient(to right in oklch, var(--band) 0%, transparent 28%);
+}
+
+.booth-media-edge-right {
+  background-image: linear-gradient(to left in oklch, var(--band) 0%, transparent 28%);
+}
+
+@keyframes booth-ripple-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinner,
   .skip-link {
